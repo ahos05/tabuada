@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tabuada</title>
   <style>
     body {
@@ -13,6 +13,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       background: #ffffff;
       color: #000;
+      overflow: hidden;
     }.container {
   text-align: center;
   width: 100%;
@@ -22,7 +23,7 @@
 
 h1 {
   font-size: 2.5rem;
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
 
 button {
@@ -59,7 +60,7 @@ input {
   <div class="container">
     <div id="startScreen">
       <button onclick="startGame()">Começar</button>
-    </div><div id="gameScreen" class="hidden">
+    </div><div id="gameScreen" class="hidden" style="padding-bottom: 200px;">
   <h1 id="question"></h1>
   <input id="answer" type="number" inputmode="numeric" placeholder="Resposta" />
   <br />
