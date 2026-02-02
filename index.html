@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabuada</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: #000;
+    }.container {
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+button {
+  font-size: 1.1rem;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  margin-top: 20px;
+  background: #eee;
+  color: #000;
+}
+
+input {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  padding: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="startScreen">
+      <button onclick="startGame()">Começar</button>
+    </div><div id="gameScreen" class="hidden">
+  <h1 id="question"></h1>
+  <input id="answer" type="number" inputmode="numeric" placeholder="Resposta" />
+  <br />
+  <button class="secondary" onclick="endGame()">Fim</button>
+</div>
+
+<div id="resultScreen" class="hidden">
+  <h1 id="result"></h1>
+  <button onclick="resetGame()">Recomeçar</button>
+</div>
+
+  </div>  <script>
+    const tables = [3, 6, 7, 8, 9];
+    const multipliers = [2, 3, 4, 5, 6, 7, 8, 9];
+
+    let currentAnswer = 0;
+    let hits = 0;
+    let total = 0;
+
+    function randomQuestion() {
+      const a = tables[Math.floor(Math.random() * tables.length)];
+      const b = multipliers[Math.floor(Math.random() * multipliers.length)];
+      currentAnswer = a * b;
+      document.getElementById('question').innerText = `${a} × ${b}`;
+      document.getElementById('answer').value = '';
+      document.getElementById('answer').focus();
+    }
+
+    function startGame() {
+      hits = 0;
+      total = 0;
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      randomQuestion();
+    }
+
+    document.getElementById('answer').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        total++;
+        if (Number(e.target.value) === currentAnswer) hits++;
+        randomQuestion();
+      }
+    });
+
+    function endGame() {
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+      document.getElementById('result').innerText = `${hits}/${total}`;
+    }
+
+    function resetGame() {
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script></body>
+</html>
